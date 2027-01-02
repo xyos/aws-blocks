@@ -180,12 +180,12 @@ class SecretImpl<T = string> extends Scope {
 	 * @throws {SecretErrors.ValidationFailed} If a schema is configured and the value fails validation.
 	 *   Also, with or without a schema, if Secrets Manager would reject the value: a non-string
 	 *   without a schema, an empty string, or more than 65,536 UTF-8 bytes as stored.
-	 * @throws {MockDataFileError} Locally, if `.cdk-blocks/local/data/settings.json` or
-	 *   `secret-versions.json` exists but is not a JSON object. Nothing is written, so the
-	 *   other settings and secrets in those files are kept.
 	 *   The error message never contains the value or the schema library's issue text
 	 *   or the failing path, which a record schema takes from the value's keys; the
 	 *   original issues and path are on the non-enumerable `cause` for server-side logs.
+	 * @throws {MockDataFileError} Locally, if `.cdk-blocks/local/data/settings.json` or
+	 *   `secret-versions.json` exists but is not a JSON object. Nothing is written, so the
+	 *   other settings and secrets in those files are kept.
 	 *
 	 * @example
 	 * ```typescript

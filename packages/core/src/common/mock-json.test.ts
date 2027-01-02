@@ -8,6 +8,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
+import { inspect } from 'node:util';
 import { MockDataFileError, readMockJsonObject, writeMockFileAtomic } from './mock-json.js';
 
 describe('readMockJsonObject', () => {
@@ -41,6 +42,15 @@ describe('readMockJsonObject', () => {
 				/is not valid JSON/.test(error.message),
 		);
 		assert.equal(readFileSync(path, 'utf8'), '{"a": 1');
+	});
+
+	it('does not quote the file, which can hold secrets', () => {
+		const path = join(dir, 'settings.json');
+		writeFileSync(path, '{"app-pin": hunter2secret}');
+		assert.throws(
+			() => readMockJsonObject(path),
+			(error: unknown) => error instanceof MockDataFileError && !inspect(error).includes('hunter2'),
+		);
 	});
 
 	it('throws for JSON that is not an object', () => {

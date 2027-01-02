@@ -38,9 +38,10 @@ export function readMockJsonObject(path: string): { text: string; value: Record<
 	let parsed: unknown;
 	try {
 		parsed = JSON.parse(text);
-	} catch (error) {
+	} catch {
+		// The parser's message quotes the file, which can hold secrets.
 		throw new MockDataFileError(
-			`Local data file ${path} is not valid JSON (${(error as Error).message}). ` +
+			`Local data file ${path} is not valid JSON. ` +
 				'Fix or delete it; it was left unchanged so no data is lost.',
 		);
 	}
